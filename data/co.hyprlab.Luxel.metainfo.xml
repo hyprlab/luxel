@@ -39,6 +39,11 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="2.0.2" date="2026-12-12">
+      <description>
+        <p>The About window fits its page and shows this release's notes, with the full history linked on GitHub.</p>
+      </description>
+    </release>
     <release version="2.0.1" date="2026-12-04">
       <description>
         <p>Installs moved from io.github.hyprlab.Luxel keep their pinned launcher, and app stores treat the old and new app IDs as one app.</p>

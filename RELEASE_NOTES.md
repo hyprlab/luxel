@@ -1,6 +1,14 @@
 # Luxel
 
-## What's new in 2.0.1
+## What's new in 2.0.2
+
+### Fixes:
+
+- the About window scrolling to show its own page
+- the About window's release notes listing every version
+- a line under the About window's version repeating the app's summary
+
+## In 2.0.1
 
 ### Fixes:
 

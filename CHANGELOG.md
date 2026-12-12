@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2 — 2026-12-12
+- The About window no longer has the description under the version chip, and opens tall enough for its whole page instead of scrolling (no taller than the screen). Its Release Notes page shows this release's notes with a button to the full history on GitHub, in place of the Release Notes and Changelog pages that each held every version.
+- `dist-files/luxel.gpg` and the tracked `.flatpakref` and `.flatpakrepo` carry the current signing key, F6F5CEA46D4F46A5, instead of the one it replaced in August.
+- `tools/build-packages.sh` builds an RPM, a Debian package and an AppImage, and the `build-arm64` workflow builds them and the Flatpak for aarch64. These built the packages first published alongside 2.0.1.
+
 ## 2.0.1 — 2026-12-04
 - Installs of `io.github.hyprlab.Luxel` are now moved to `co.hyprlab.Luxel` by `flatpak update`, with their settings. The desktop file names the old one in `X-Flatpak-RenamedFrom`, so a launcher pinned to the dash stays pinned after the move, and the metainfo lists the old ID under `<replaces>` and `<provides>`, so app stores treat both IDs as one app.
 
