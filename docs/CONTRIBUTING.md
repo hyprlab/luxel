@@ -13,6 +13,21 @@ much as a patch.
   than the control you imagine, gets the best result.
 - **Code:** send a pull request; see below.
 
+## Architecture
+
+- `src/lan.rs`: background thread speaking the LIFX LAN protocol over UDP
+  ([lifx-core](https://crates.io/crates/lifx-core)): broadcast discovery every
+  10 s, state polling every 3 s, set-power/set-color commands.
+- `src/cloud.rs`: background thread for the LIFX HTTP API (`api.lifx.com/v1`).
+- `src/tuya/`: the Tuya local protocol for SmartLife plugs, and the Tuya Cloud
+  API the setup wizard fetches device keys from
+  ([tuya-protocol.md](tuya-protocol.md)).
+- `src/ui/`: libadwaita UI. Both LIFX backends report bulbs keyed by serial
+  number, so a bulb seen by both is merged into a single row; commands route
+  to the LAN when the bulb is locally reachable, falling back to the cloud.
+
+Building is described in [BUILDING.md](BUILDING.md).
+
 ## Pull requests
 
 - Branch from `main` and keep the change to one subject.

@@ -5,13 +5,13 @@
 <h1 align="center">Luxel</h1>
 
 <p align="center">
-  Control <strong>LIFX</strong> lights and <strong>SmartLife</strong> plugs from the Linux desktop:
-  native GNOME, built with Rust and libadwaita, no phone required.
+  Control LIFX lights and SmartLife plugs from the Linux desktop.
 </p>
 
 <p align="center">
   <a href="https://luxel.hyprlab.co">Website</a> ·
-  <a href="RELEASE_NOTES.md">Release notes</a> ·
+  <a href="docs/FEATURES.md">Features</a> ·
+  <a href="docs/DOCUMENTATION.md">Documentation</a> ·
   <a href="https://github.com/hyprlab/luxel/releases">Releases</a>
   <br>
   <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
@@ -24,161 +24,98 @@
 
 ---
 
+Luxel is a GNOME app, built with Rust and libadwaita, for LIFX lights and
+SmartLife plugs. It controls them over your local network, with no phone
+required, and uses the LIFX or Tuya cloud only where you set it up to. It
+sends no telemetry or analytics.
+
 ## Features
 
-- **Local control, no cloud needed**: bulbs are discovered directly on your
-  Wi-Fi/LAN using the LIFX UDP protocol (port 56700) and controlled with
-  millisecond latency.
-- **Isolated IoT networks supported**: if your bulbs live on a separate
-  subnet/VLAN where broadcast discovery can't reach them, list their subnets
-  in Settings (e.g. `192.168.20.0/24`). Each configured subnet gets a
-  directed-broadcast probe plus a unicast sweep of every host address (up to
-  a /22), which routes across VLANs. Your router's firewall must allow
-  traffic from this machine to the IoT network on UDP port 56700.
-- **Optional LIFX Cloud support**: add a personal access token
-  (from <https://cloud.lifx.com/settings>) in Settings to list and control
-  lights through the cloud, e.g. when you're on a different network. When a
-  bulb is reachable both ways, local control is always preferred.
-- **Rooms**: bulbs are grouped into room sections (from their LIFX group by
-  default; assign any bulb to a different or new room from its Room field).
-  Every room header has a color button (wheel + warmth popover), power
-  switch, and brightness slider, and an "All Lights" row applies the same
-  controls to the whole house at once.
-- **SmartLife/Tuya smart plugs**: plugs that use the Tuya local protocol
-  (SmartLife app) are controlled locally over TCP port 6668, including
-  across subnets/VLANs. Tuya encrypts local control with a per-device
-  *local key* that has to be fetched once from the Tuya cloud; the
-  built-in **SmartLife Setup wizard** (in Settings) walks through the whole
-  process: Tuya developer account, linking the SmartLife app, then
-  fetching every device's ID and local key straight from the Tuya Cloud
-  API in-app (no terminal needed; importing a
-  [tinytuya](https://github.com/jasonacox/tinytuya) `devices.json` remains
-  as a fallback) and locating the devices on your network automatically
-  (each device is identified by its own key, so the scan works across
-  routed subnets where broadcasts can't). Protocol versions 3.3, 3.4 and
-  3.5 are supported with automatic detection. Plugs show a power switch
-  (no color controls), join rooms and scenes, and count into the room and
-  All Lights switches. Devices can also be entered by hand in
-  Settings.
-- **Scenes**: save the current state of your lights under a name and restore
-  it with one click, choosing exactly which lights each scene includes.
-  Scenes are stored locally, so they work without any cloud account.
-- Per-bulb power switch, brightness slider, and a Colors/Whites mode toggle:
-  Colors shows a LIFX-style hue/saturation wheel (white center, colors toward
-  the rim) plus an RGB hex entry (`#RRGGBB`); Whites shows a color-temperature
-  (warmth) slider with a typed kelvin entry (1500–9000 K) and the live LIFX
-  shade name (Incandescent, Daylight, …). Live state polling means external
-  changes (app, physical switch) show up automatically.
-- Bulbs go insensitive when unreachable.
+- LIFX bulbs are discovered on your Wi-Fi or LAN and controlled locally over
+  the LIFX UDP protocol, with no cloud account needed.
+- Bulbs on an isolated IoT subnet or VLAN are reached by listing their
+  subnets in Settings.
+- Optional LIFX Cloud control with a personal access token, for when you are
+  on a different network. Local control is preferred whenever a bulb is
+  reachable both ways.
+- SmartLife/Tuya plugs are controlled locally over TCP, across subnets and
+  VLANs too, with protocol versions 3.3, 3.4 and 3.5 detected automatically.
+- A SmartLife Setup wizard fetches each plug's local key from the Tuya cloud
+  once and finds the plugs on your network, with no terminal needed.
+- Lights are grouped into rooms, each with its own color, power and
+  brightness controls, and an All Lights row controls the whole house.
+- Scenes save the current state of chosen lights and restore it with one
+  click. They are stored locally and can be exported to a file.
+- Each bulb has a hue and saturation wheel, an RGB hex entry, and a warmth
+  slider with a kelvin entry and the LIFX shade name.
+- Live state polling, so changes from the phone app or a wall switch show
+  up on their own.
+- Each device's details (address, product, firmware, protocol) are one click
+  away, and the main actions have keyboard shortcuts.
 
-## Controls
+**[All features →](docs/FEATURES.md)**
 
-| Action | Shortcut |
+## Installing
+
+Luxel is available for 64-bit Intel/AMD and ARM. The Flatpak installs from
+Luxel's signed repository and updates with `flatpak update` or through GNOME
+Software (Flathub has to be enabled for the GNOME runtime):
+
+```sh
+flatpak install --from https://luxel.hyprlab.co/flatpak/co.hyprlab.Luxel.flatpakref
+```
+
+The RPM and Debian packages, the AppImage and direct `.flatpak` downloads are
+covered in [docs/INSTALLING.md](docs/INSTALLING.md). To build Luxel yourself,
+see [docs/BUILDING.md](docs/BUILDING.md).
+
+## Documentation
+
+| | |
 | --- | --- |
-| Rescan for lights | Ctrl+R |
-| Settings | Ctrl+, |
-| Keyboard shortcuts | Ctrl+? |
-| Quit | Ctrl+Q |
+| [Features](docs/FEATURES.md) | The full feature list and the keyboard shortcuts |
+| [Documentation](docs/DOCUMENTATION.md) | Isolated networks, LIFX Cloud, SmartLife setup, settings, sandbox permissions, privacy |
+| [Installing](docs/INSTALLING.md) · [Building](docs/BUILDING.md) | Packages and building from source |
+| [Contributing](docs/CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) | How to contribute, the code layout, and how a release is made |
+| [Security](docs/SECURITY.md) · [Tuya protocol](docs/tuya-protocol.md) | Reporting a vulnerability, and notes on the SmartLife protocol |
+| [Release notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) | What changed in each release |
 
-## Building
+## Privacy
 
-### Development build
-
-Requires `gtk4-devel` and `libadwaita-devel` (Fedora) or equivalent.
-
-```sh
-cargo run
-```
-
-### Flatpak
-
-Requires the GNOME 50 SDK and the Rust extension:
-
-```sh
-flatpak install flathub org.gnome.Platform//50 org.gnome.Sdk//50 \
-    org.freedesktop.Sdk.Extension.rust-stable//25.08
-```
-
-Then build and install:
-
-```sh
-flatpak-builder --user --install --force-clean build \
-    build-aux/co.hyprlab.Luxel.json
-flatpak run co.hyprlab.Luxel
-```
-
-The flatpak builds offline from vendored crate sources. After changing
-dependencies in `Cargo.toml`, regenerate the list with:
-
-```sh
-./build-aux/regenerate-cargo-sources.sh
-```
-
-### RPM, Debian package and AppImage
-
-Requires podman. Each package is built in a container of the oldest
-distribution it supports, so the host's own libraries never leak in:
-
-```sh
-tools/build-packages.sh             # all three
-tools/build-packages.sh rpm         # or one of rpm, deb, appimage
-```
-
-The results land in `packaging/out/`:
-
-| Package | Built on | Runs on |
-| --- | --- | --- |
-| `luxel-<version>-1.fc44.<arch>.rpm` | Fedora 44 | Fedora 44 and later |
-| `luxel_<version>-1_<arch>.deb` | Ubuntu 24.04 | Ubuntu 24.04 and later, Linux Mint 22, Debian 13 |
-| `Luxel-<arch>.AppImage` | Arch | any distribution; it carries its own GTK and libadwaita |
-
-Each is built for the machine's own architecture. The ARM64 builds, the
-Flatpak included, are made on GitHub's arm64 runners by
-`.github/workflows/build-arm64.yml` on every tag, and
-`tools/import-arm64.sh` signs the Flatpak into `repo/` and collects the
-packages.
-
-The RPM and the Debian package add the luxel.hyprlab.co repository
-(`/etc/yum.repos.d/luxel.repo`, `/etc/apt/sources.list.d/luxel.sources`), so
-they update with the rest of the system. The AppImage updates in place
-through Gear Lever or AppImageUpdate.
-
-Outside the Flatpak, settings are kept in `~/.config/luxel/`.
-
-## Sandbox permissions
-
-- `--share=network`: required both for LAN UDP discovery/control and for the
-  optional cloud API.
-- Wayland (with X11 fallback) and DRI for rendering.
-
-Nothing else: no host filesystem access. The cloud token is stored in the
-app's sandboxed config directory
-(`~/.var/app/co.hyprlab.Luxel/config/luxel/config.json`).
-
-## Architecture
-
-- `src/lan.rs`: background thread speaking the LIFX LAN protocol over UDP
-  ([lifx-core](https://crates.io/crates/lifx-core)): broadcast discovery every
-  10 s, state polling every 3 s, set-power/set-color commands.
-- `src/cloud.rs`: background thread for the LIFX HTTP API (`api.lifx.com/v1`).
-- `src/ui/`: libadwaita UI. Both backends report bulbs keyed by serial
-  number, so a bulb seen by both is merged into a single row; commands route
-  to the LAN when the bulb is locally reachable, falling back to the cloud.
+Luxel talks to your lights and plugs on the local network. It contacts the
+LIFX cloud only when you turn on LIFX Cloud, and the Tuya cloud only while the
+SmartLife Setup wizard fetches device keys. Settings, tokens and keys stay in
+a file in the app's config directory. There is more in
+[Documentation](docs/DOCUMENTATION.md#privacy).
 
 ## AI notice
 
-Luxel is built by a human maintainer working with generative AI as a development tool:
+Luxel is built by a human maintainer who uses generative AI as a development
+tool. The maintainer decides what gets built, reviews the results, tests every
+release and signs off on everything that ships. The app itself contains no AI
+and makes no requests to AI services.
 
-- **Code:** the large majority of the Rust code in this repository was written with Anthropic's Claude (via Claude Code), working from the maintainer's direction. The maintainer decides what gets built, reviews the results, tests every release, and signs off on everything that ships. Commits are made under the maintainer's name; the tool is declared here once instead of in a trailer on every commit.
-- **Text:** documentation, release notes, and in-app copy are largely AI-drafted and human-edited.
-- **The app itself contains no AI.** Luxel has no AI features and makes no requests to AI services. It talks only to your lights and smart plugs on your local network (plus the optional LIFX/Tuya cloud endpoints you configure). AI was used to *build* the app, not to run it.
-
-Bug reports and pull requests are welcome from humans and their AI tools alike; everything merged gets the same human review.
+Bug reports and pull requests are welcome whether or not AI tools were
+involved, and everything merged is reviewed by a person.
 
 ## Contributing
 
-Bug reports, feature requests and code are all welcome. **[How to contribute →](docs/CONTRIBUTING.md)**
+Luxel is maintained by Hyprlab with the help of the open source community.
+Bug reports, feature requests, reports on how particular LIFX models and
+SmartLife plugs behave, and code are all welcome, and a clear bug report is
+often as useful as a patch. **[How to contribute →](docs/CONTRIBUTING.md)**
+
+## Contact & support
+
+- Website: [luxel.hyprlab.co](https://luxel.hyprlab.co)
+- Issues: [github.com/hyprlab/luxel/issues](https://github.com/hyprlab/luxel/issues)
+- Email: [hyprlab@proton.me](mailto:hyprlab@proton.me)
+- Security issues: see [SECURITY.md](docs/SECURITY.md)
+- [Buy me a coffee](https://buymeacoffee.com/hyprlab)
 
 ## License
 
-AGPL-3.0-or-later
+Luxel is free software, licensed under the **GNU Affero General Public
+License v3.0 or later** ([AGPL-3.0-or-later](LICENSE)).
+
+© 2026 Hyprlab
