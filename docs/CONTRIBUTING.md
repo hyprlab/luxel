@@ -35,7 +35,7 @@ Building is described in [BUILDING.md](BUILDING.md).
 - Match the surrounding code: comments explain *why*, not *what*.
 - There's no CLA. By opening a pull request you agree your contribution ships
   under the [AGPL-3.0-or-later](../LICENSE), and that it may be adapted before
-  it lands, with the change explained on the pull request.
+  it lands.
 - Contributions are credited by name and handle, so say if you would rather be
   credited differently, or not at all.
 
