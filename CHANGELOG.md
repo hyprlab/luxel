@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.3 — 2026-12-29
+- rustls is updated to 0.23.49 and cookie to 0.18.4, which fix the security advisories published for them. rustls encrypts the connections to the LIFX and SmartLife clouds.
+
 ## 2.0.2 — 2026-12-12
 - The About window no longer has the description under the version chip, and opens tall enough for its whole page instead of scrolling (no taller than the screen). Its Release Notes page shows this release's notes with a button to the full history on GitHub, in place of the Release Notes and Changelog pages that each held every version.
 - `dist-files/luxel.gpg` and the tracked `.flatpakref` and `.flatpakrepo` carry the current signing key, F6F5CEA46D4F46A5, instead of the one it replaced in August.

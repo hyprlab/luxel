@@ -1,6 +1,12 @@
 # Luxel
 
-## What's new in 2.0.2
+## What's new in 2.0.3
+
+### Fixes:
+
+- published security flaws in the encryption library for cloud connections
+
+## In 2.0.2
 
 ### Fixes:
 
